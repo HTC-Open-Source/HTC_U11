@@ -1,0 +1,201 @@
+/* Copyright (c) 2017, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*
+ * msm8976-htc-nanohub : nanohub config
+ */
+/ {
+	aliases {
+		spi6 = &spi_6;
+	};
+};
+
+&i2c_6 {
+	status = "disabled";
+};
+
+&soc {
+	spi_6: spi@0x7AF6000 { /* BLSP2 QUP1 */
+		status = "okay";
+		compatible = "qcom,spi-qup-v2";
+		reg-names = "spi_physical", "spi_bam_physical";
+		reg = <0x7AF6000 0x600>,
+			<0x7AC4000 0x1f000>;
+
+		interrupt-names = "spi_irq", "spi_bam_irq";
+		interrupts = <0 300 0>, <0 239 0>;
+		spi-max-frequency = <19200000>;
+
+		qcom,use-pinctrl;
+		pinctrl-names = "spi_default", "spi_sleep";
+		pinctrl-0 = <&spi6_default &spi6_cs0_default>;
+		//pinctrl-1 = <&spi6_sleep &spi6_cs0_sleep>;
+		pinctrl-1 = <&spi6_default &spi6_cs0_default>;
+
+		clocks = <&clock_gcc clk_gcc_blsp2_ahb_clk>,
+			<&clock_gcc clk_gcc_blsp2_qup2_spi_apps_clk>;
+		clock-names = "iface_clk", "core_clk";
+		qcom,infinite-mode = <0>;
+		qcom,rt-priority;
+		qcom,use-bam;
+
+		qcom,ver-reg-exists;
+		qcom,bam-consumer-pipe-index = <6>;
+		qcom,bam-producer-pipe-index = <7>;
+		qcom,master-id = <84>;
+
+		//nanohub
+		sensorhub@0 {
+			compatible = "nanohub";
+			reg = <0>;
+			spi-max-frequency = <50000000>;
+			spi-cpol;
+			spi-cpha;
+
+			interrupt-parent = <&msm_gpio>;
+			//interrupts = <109 0x2>;
+			sensorhub,nreset-gpio = <&msm_gpio 108 0>; // HUB_RST
+			sensorhub,boot0-gpio = <&msm_gpio 16 0>; // HUB_BOOT_SEL
+			sensorhub,wakeup-gpio = <&msm_gpio 38 0>; // CPU2MCU_INT
+			sensorhub,irq1-gpio = <&msm_gpio 109 0>; // MCU2CPU_INT
+			sensorhub,irq2-gpio = <&msm_gpio 52 0>; // MCU2CPU_STATUS
+			sensorhub,handshaking-gpio = <&msm_gpio 65 0>; // MCU2CPU_MODE
+			sensorhub,spi-cs-gpio = <&msm_gpio 22 0>; // HUB_SPI_CS
+			sensorhub,SR_IO_1V8-gpio = <&msm_gpio 122 0>; // SR_IO_1V8
+			sensorhub,bl-addr = <0x08000000>;
+			sensorhub,kernel-addr = <0x0800C000>;
+			sensorhub,shared-addr = <0x08040000>;
+			sensorhub,flash-banks = <0 0x08000000 0x04000>,
+				<3 0x0800C000 0x04000>,
+				<4 0x08010000 0x10000>,
+				<5 0x08020000 0x20000>;
+			sensorhub,num-flash-banks = <4>;
+			sensorhub,shared-flash-banks = <6 0x08040000 0x20000>,
+				<7 0x08060000 0x20000>,
+				<8 0x08080000 0x20000>,
+				<9 0x080A0000 0x20000>,
+				<10 0x080C0000 0x20000>,
+				<11 0x080E0000 0x20000>;
+			sensorhub,num-shared-flash-banks = <6>;
+			sensorhub,gesture-vibrate-ms = <25>;
+
+			pinctrl-names = "default";
+			pinctrl-0 = <&hub_ctrl_active &hub_handshak_active>;
+
+		};
+	};//spi_6
+};//soc
+// for PL-sensor power.
+&pm8950_l17 {
+	regulator-always-on;
+};
+
+// for nanohub external clk
+&pm8950_gpios {
+	gpio@c100 { // PM8956_GPIO  02
+        reg = <0xc100 0x100>;
+        qcom,pin-num = <2>;
+        qcom,mode = <1>;
+        qcom,pull = <5>;
+        qcom,vin-sel = <3>;
+        qcom,src-sel = <2>;
+        qcom,master-en = <1>;
+        qcom,out-strength = <2>;
+        status = "okay";
+	};
+};
+
+&tlmm_pinmux {
+/*
+		/delete-node/ shub_boot_sel;
+		/delete-node/ shub_boot_sel_status;
+		/delete-node/ mcugpio_int;
+		/delete-node/ cpu2mcu_int;
+		/delete-node/ cpu2mcu_int_status;
+		/delete-node/ shub_rst_status;
+*/
+		hub_ctrl: hub_ctrl {
+		// HUB_RST, HUB_BOOT_SEL, CPU2MCU_INT, MCU2CPU_INT, MCU2CPU_STATUS
+			qcom,pins = <&gp 108>, <&gp 16>, <&gp 38>, <&gp 109>, <&gp 52>;
+			qcom,num-grp-pins = <5>;
+			qcom,pin-func = <0>;
+			label = "hub_ctrl";
+			hub_ctrl_active: hub_ctrl_active {
+					drive-strength = <2>;
+					bias-disable;
+				};
+			};
+
+		hub_handshak: hub_handshak {
+		    // MCU2CPU_MODE
+			qcom,pins = <&gp 65>;
+			qcom,num-grp-pins = <1>;
+			qcom,pin-func = <0>;
+			label = "hub_handshak";
+			hub_handshak_active: hub_handshak_active {
+					drive-strength = <2>;
+					bias-pull-down;
+			};
+		};
+
+
+	spi6_active {
+		// MOSI, MISO, CLK
+		qcom,pins = <&gp 20>, <&gp 21>, <&gp 23>;
+		qcom,num-grp-pins = <3>;
+		qcom,pin-func = <1>;
+		label = "spi6-active";
+		//active state
+		spi6_default: spi6_default {
+			drive-strength = <8>; // 8 MA
+			bias-disable = <0>; // No PULL
+		};
+	};
+
+	spi6_suspend {
+		// MOSI, MISO, CLK
+		qcom,pins = <&gp 20>, <&gp 21>, <&gp 23>;
+		qcom,num-grp-pins = <3>;
+		qcom,pin-func = <0>;
+		label = "spi6-suspend";
+		// suspended state
+		spi6_sleep: spi6_sleep {
+			drive-strength = <8>; // 8 MA
+			bias-disable = <0>; // No PULL
+		};
+	};
+	// /delete-node/ cti_trigout_b1;
+	spi6_cs0_active {
+		// CS
+		qcom,pins = <&gp 22>;
+		qcom,num-grp-pins = <1>;
+		qcom,pin-func = <1>;
+		label = "spi6-cs0-active";
+		spi6_cs0_default: spi6_cs0_default {
+			drive-strength = <8>;
+			bias-disable = <0>;
+		};
+	};
+
+	spi6_cs0_suspend {
+		// CS
+		qcom,pins = <&gp 22>;
+		qcom,num-grp-pins = <1>;
+		qcom,pin-func = <0>;
+		label = "spi6-cs0-suspend";
+		spi6_cs0_sleep: spi6_cs0_sleep {
+			drive-strength = <8>;
+			bias-disable = <0>;
+		};
+	};
+};//tlmm
+	

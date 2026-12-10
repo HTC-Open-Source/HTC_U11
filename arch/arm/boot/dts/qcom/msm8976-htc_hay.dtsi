@@ -1,0 +1,223 @@
+/*
+ * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#include "msm8976-mtp.dtsi"
+#include "msm-pm8950-htc_hay.dtsi"
+#include "msm8976-htc-common.dtsi"
+#include "msm8976-tca6418-hay.dtsi"
+#include "msm8976-touch-hay_nvt.dtsi"
+#include "msm8976-key-hay.dtsi"
+#include "msm8976-hall-sensor-hay.dtsi"
+#include "msm8976-nfc553-htc_hay.dtsi"
+#include "msm8976-audio-hay.dtsi"
+#include "msm8976-htc-nanohub-hay.dtsi"
+#include "msm8976-htc_hay-usb.dtsi"
+#include "dsi-panel-hay.dtsi"
+#include "msm8976-htc_hay-edge.dtsi"
+#include "msm8976-htc-hay-fingerprint-common.dtsi"
+
+/ {
+       model = "Qualcomm Technologies, Inc. MSM8976 MTP";
+       compatible = "qcom,msm8976-mtp", "qcom,msm8976", "qcom,mtp";
+};
+&soc {
+
+    i2c_2: i2c@78b6000 { /* BLSP1 QUP2 */
+        status = "ok";
+    };
+
+    i2c_6: i2c@7af6000 { /* BLSP2 QUP2 */
+        status = "disabled";
+    };
+
+    i2c@7af7000 {
+        htc_laser@29 {
+            compatible = "htc_laser";
+            reg = <0x29>;
+            pinctrl-names = "laser_gpio_init";
+            pinctrl-0 = <&laser_pwdn &laser_int>;
+            /* laser,power-2v8 = <&msm_gpio 36 0>; */ /* gpio36: BL_HW_EN */
+            laser,pwdn-gpio = <&msm_gpio 25 0>;
+            laser,camio-1v8 = <&msm_gpio 142 0>;
+            interrupt-parent = <&msm_gpio>;
+            interrupts = <68 0x0>;
+            laser,intr-gpio = <&msm_gpio 68 0>;
+        };
+    };
+
+};
+
+&pmi8950_charger {
+        qcom,iterm-ma = <50>;
+        qcom,float-voltage-mv = <4400>;
+        qcom,float-voltage-comp = <4100>;
+        qcom,fastchg-current-ma = <3000>;
+        qcom,iusb-max-ma = <500>;
+        qcom,charging-timeout-mins = <768>;
+        qcom,precharging-timeout-mins = <24>;
+        qcom,resume-delta-mv = <100>;
+
+        qcom,usbin-chgr-cfg = <5>;
+        qcom,usbin-vadc = <&pmi8950_vadc>;
+
+        qcom,vchg-adc-channel-id = <3>;
+        qcom,vchg_sns-vadc = <&pmi8950_vadc>;
+
+        qcom,r-hw-mb-impedance = <90>;
+        qcom,qc20-iusb-max-ma = <1600>;
+        qcom,qc30-iusb-max-ma = <2200>;
+        qcom,qc20-ibat-warm-limit-ma = <2000>;
+        qcom,qc30-ibat-warm-limit-ma = <2100>;
+        qcom,iusb-max-ma-5V-adapter = <2000>;
+        qcom,battery-data = <&hay_batterydata>;
+        qcom,aicl-rerun-period-s = <11>;
+
+        pinctrl-names = "charger_gpio_init";
+        pinctrl-0 = <&ovp_alarm_init>;
+
+        htc,eoc-ibat-thre-ma = <575>;
+        htc,adjust-fastchg-cur-thr-mv = <4100>;
+        htc,cv-fastchg-cur-ma = <2100>;
+        htc,otg-output-current-ma = <1000>;
+        htc,wa-adjust-iusb-max-to-prevent-over-chg-from-1A-adaptor;
+        htc,support-5v-2a-dcp;
+        external-vbus-supply = <&tps61099_vbus>;
+};
+
+&pmi8950_fg {
+        qcom,resume-soc = <97>;
+        qcom,warm-bat-decidegc = <480>;
+        qcom,cool-bat-decidegc = <100>;
+        qcom,hot-bat-decidegc = <550>;
+        qcom,cold-bat-decidegc = <0>;
+        qcom,fg-iterm-ma = <575>;
+        qcom,thermal-coefficients = [97 85 62 49 5A 35];
+        qcom,ext-sense-type;
+        qcom,store-batt-data-soc-thre = <100>;
+        qcom,stored-batt-magic-num = <(-1)>;
+        qcom,stored-batt-soc = <(-1)>;
+        qcom,stored-batt-update-time = <(-1)>;
+        qcom,stored-batt-temperature = <271>;
+        qcom,stored-batt-temp-diff = <200>;
+        qcom,fg-chg-iterm-ma = <50>;
+        qcom,fg-cutoff-voltage-mv = <3300>;
+        qcom,stored-batt-total-level = <0>;
+        qcom,stored-batt-overheat-sec = <0>;
+        qcom,stored-batt-first-use = <0>;
+        qcom,stored-batt-checksum = <0>;
+        qcom,usb_pwr_temp-vadc = <&pmi8950_vadc>;
+        qcom,usb_pwr_temp-channel = <0x10>; /* MPP1 */
+
+        qcom,battery-data = <&hay_batterydata>;
+};
+
+/{
+        hay_batterydata: qcom,battery-data {
+                qcom,batt-id-range-pct = <15>;
+                #include "batterydata-hay-id1.dtsi"
+                #include "batterydata-hay-unknown.dtsi"
+        };
+};
+
+&i2c_1 {
+		//Indicator LED
+		lp5562@30 {
+			compatible = "LP5562-LED";
+			reg = <0x30>;
+			lp5562,lp5562_en = <&msm_gpio 37 0x00>;
+			lp5562,tp_3v3_en = <&msm_gpio 142 0x00>;
+			lp5562,num_leds = <1>;  // 1 : indicator led ; 2 : indicator Led + Cap Led
+			pinctrl-names = "lp5562_init";
+			pinctrl-0 = <&lp5521_init>;
+			lp5562,current_param = <14>;
+			/*
+			lp5562,vk_current_param = <200>;
+			vk-pwm-array = [00 20 70 70 B0 B0 FF FF FF FF FF];
+			vk-black-cg-id-def = "DEF00", "GRY00", "LOB00", "BLK00";
+			vk-black-cg-id-sec = "LEB00";
+			vk-white-cg-id-def = "PNK00", "GOD00", "LOW00", "WHT00";
+			vk-white-cg-id-sec = "LEW00";
+			vk-black-pwm-array-def = [00 20 30 30 30 40 B0 FF FF FF FF FF];
+			vk-white-pwm-array-def = [00 20 40 40 40 B0 B0 FF FF FF FF FF];
+			vk-current-array-def =   [0A 0A 23 23 23 96 96 C8 C8 C8 C8 C8];
+			vk-black-pwm-array-sec = [00 10 20 20 20 30 40 60 60 60 60 60];
+			vk-white-pwm-array-sec = [00 20 40 40 40 E0 F0 FF FF FF FF FF];
+			vk-current-array-sec =   [0A 0A 23 23 23 64 96 C8 C8 C8 C8 C8];
+			*/
+	};
+};
+
+&i2c_8 { /* BLSP2 QUP4 */
+	lp8556@2C { /* backlight */
+		compatible = "ti,lp8556";
+		reg = <0x2C>;
+	};
+
+	nt50358a@3E { /* LCD bias */
+		compatible = "novatek,nt50358a";
+		reg = <0x3E>;
+	};
+};
+
+&spmi_bus {
+	qcom,pmi8950@2 {
+		mpps {
+			mpp@a300 {
+				qcom,mode = <0>;        /* QPNP_PIN_MODE_DIG_IN */
+				qcom,vin-sel = <2>;     /* QPNP_PIN_VIN2 */
+				qcom,src-sel = <0>;     /* QPNP_PIN_SEL_FUNC_CONSTANT */
+				qcom,master-en = <0>;   /* Disable */
+				qcom,pull = <5>;	/* No PULL */
+				status = "okay";
+			};
+		};
+	};
+};
+
+&flash_led {
+	qcom,gpio-flash-strobe = <&msm_gpio 32 0x00>;
+};
+
+&pmi8950_flashlight {
+	qcom,max-current = <1000>;
+};
+
+&sdhc_1 {
+        qcom,vdd-voltage-level = <2950000 2950000>;
+};
+
+&sdhc_2 {
+        qcom,vdd-voltage-level = <3000000 3000000>;
+};
+
+&rpm_bus {
+	rpm-regulator-ldoa8 {
+		status = "okay";
+		pm8950_l8: regulator-l8 {
+			regulator-min-microvolt = <2950000>;
+			regulator-max-microvolt = <2950000>;
+			qcom,init-voltage = <2950000>;
+			status = "okay";
+		};
+	};
+
+	rpm-regulator-ldoa11 {
+		status = "okay";
+		pm8950_l11: regulator-l11 {
+			regulator-min-microvolt = <3000000>;
+			regulator-max-microvolt = <3000000>;
+			qcom,init-voltage = <3000000>;
+			status = "okay";
+		};
+	};
+};

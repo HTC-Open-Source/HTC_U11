@@ -1,0 +1,387 @@
+/*
+ * Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+
+&soc {
+	led_flash0: qcom,camera-flash@0 {
+		cell-index = <0>;
+		compatible = "qcom,camera-flash";
+		qcom,flash-type = <1>;
+		qcom,flash-source = <&pmi8950_flash0 &pmi8950_flash1>;
+		qcom,torch-source = <&pmi8950_torch0 &pmi8950_torch1>;
+		qcom,switch-source = <&pmi8950_switch>;
+	};
+
+	led_flash1: qcom,camera-flash@1 {
+		cell-index = <1>;
+		compatible = "qcom,camera-flash";
+		qcom,flash-type = <1>;
+		qcom,flash-source = <&pmi8950_flash0 &pmi8950_flash1>;
+		qcom,torch-source = <&pmi8950_torch0 &pmi8950_torch1>;
+		qcom,switch-source = <&pmi8950_switch>;
+	};
+};
+
+
+
+&cci {
+	actuator0: qcom,actuator@0 {
+		cell-index = <0>;
+		reg = <0x0>;
+		compatible = "qcom,actuator";
+		qcom,cci-master = <0>;
+	};
+
+	ois0: qcom,ois@0 {
+		cell-index = <0>;
+		reg = <0x0>;
+		compatible = "qcom,ois";
+		qcom,cci-master = <0>;
+	};
+
+	eeprom0: qcom,eeprom@0 {
+		cell-index = <0>;
+		reg = <0>;
+		compatible = "qcom,eeprom";
+		cam_vio-supply = <&tca6418_qup2 9 0>;
+		cam_vana-supply = <&tca6418_qup2 0 0>;
+		cam_vdig-supply = <&tca6418_qup2 2 0>;
+		cam_vaf-supply = <&tca6418_qup2 4 0>;
+		cam_v_custom2-supply = <&tca6418_qup2 3 0>;
+		cam_v_custom1-supply = <&tca6418_qup2 1 0>;
+		qcom,cam-vreg-name = "cam_vio", "cam_vana", "cam_vdig", "cam_vaf", "cam_v_custom2", "cam_v_custom1";
+		qcom,cam-vreg-type = <2 2 2 2 2 2>;
+		qcom,cam-vreg-min-voltage = <1800000 2850000 1050000 2850000 2850000 1800000>;
+		qcom,cam-vreg-max-voltage = <1800000 2850000 1050000 2850000 2850000 1800000>;
+		qcom,cam-vreg-op-mode = <0 0 0 0 0 0>;
+		qcom,cam-vreg-gpios-index = <7 3 2 4 6 5>;
+		qcom,gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk0_default>;
+		pinctrl-1 = <&cam_sensor_mclk0_sleep>;
+		gpios = <&msm_gpio 26 0>,
+			<&tca6418_qup2 10 0>,
+			<&tca6418_qup2 2 0>,
+			<&tca6418_qup2 0 0>,
+			<&tca6418_qup2 4 0>,
+			<&tca6418_qup2 1 0>,
+			<&tca6418_qup2 3 0>,
+			<&tca6418_qup2 9 0>,
+			<&tca6418_qup2 13 0>,
+			<&tca6418_qup2 7 0>;
+		qcom,gpio-reset = <1>;
+		//qcom,gpio-vdig = <2>;
+		//qcom,gpio-vana = <3>;
+		//qcom,gpio-vaf = <4>;
+		//qcom,gpio-custom1 = <5>;
+		//qcom,gpio-custom2 = <6>;
+		//qcom,gpio-vio = <7>;
+		qcom,gpio-standby = <8>;
+		qcom,gpio-custom1 = <9>;
+		qcom,gpio-req-tbl-num = <0 1 2 3 4 5 6 7 8 9>;
+		qcom,gpio-req-tbl-flags = <1 0 0 0 0 0 0 0 0 0>;
+		qcom,gpio-req-tbl-label = "CAMIF_MCLK0",
+					"CAM0_RESET0",
+					"CAM0_VDIG",
+					"CAM0_VANA",
+					"CAM0_VAF",
+					"CAM0_A1V8",
+					"CAM0_DRV",
+					"CAM0_IO",
+					"CAM_SEL",
+					"CAM_SEL_E";
+		//qcom,csi-lane-assign = <0x4320>;
+		//qcom,csi-lane-mask = <0x1F>;
+		qcom,sensor-position = <0>;
+		qcom,sensor-mode = <0>;
+		qcom,cci-master = <0>;
+		status = "ok";
+		clocks = <&clock_gcc clk_mclk0_clk_src>,
+				<&clock_gcc clk_gcc_camss_mclk0_clk>;
+		clock-names = "cam_src_clk", "cam_clk";
+		qcom,clock-rates = <24000000 0>;
+	};
+
+	eeprom1: qcom,eeprom@1 {
+		cell-index = <1>;
+		reg = <1>;
+		compatible = "qcom,eeprom";
+		cam_vdig-supply = <&tca6418_qup2 6 0>;
+		cam_vio-supply  = <&tca6418_qup2 9 0>;
+		cam_vana-supply = <&tca6418_qup2 5 0>;
+		qcom,cam-vreg-name = "cam_vdig", "cam_vio", "cam_vana";
+		qcom,cam-vreg-type = <2 2 2>;
+		qcom,cam-vreg-min-voltage = <1200000 1800000 2850000>;
+		qcom,cam-vreg-max-voltage = <1200000 1800000 2850000>;
+		qcom,cam-vreg-op-mode = <0 0 0>; // uA
+		qcom,cam-vreg-gpios-index = <4 2 3>;
+		qcom,gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk2_default>;
+		pinctrl-1 = <&cam_sensor_mclk2_sleep>;
+		gpios = <&msm_gpio 28  0>,
+			<&tca6418_qup2 11 0>,
+			<&tca6418_qup2 9 0>,
+			<&tca6418_qup2 5 0>,
+			<&tca6418_qup2 6 0>;
+		qcom,gpio-reset   = <1>;
+		qcom,gpio-req-tbl-num   = <0 1 2 3 4>;
+		qcom,gpio-req-tbl-flags = <1 0 0 0 0>;
+		qcom,gpio-req-tbl-label = "CAMIF_MCLK2",
+			"CAM_RESET1",
+			"CAM_IO_EN",
+			"CAM1_A2V8",
+			"CAM1_D1V2";
+		qcom,csi-lane-assign = <0x4320>;
+		qcom,csi-lane-mask   = <0x7>; // 2-lane
+		qcom,sensor-position = <1>;
+		qcom,sensor-mode = <1>;
+		qcom,cci-master = <1>;
+		status = "ok";
+		clocks = <&clock_gcc clk_mclk2_clk_src>,
+			<&clock_gcc clk_gcc_camss_mclk2_clk>;
+		clock-names = "cam_src_clk", "cam_clk";
+		qcom,clock-rates = <24000000 0>;
+	};
+
+	eeprom2: qcom,eeprom@2 {
+		cell-index = <2>;
+		reg = <2>;
+		compatible = "qcom,eeprom";
+		cam_vdig-supply = <&tca6418_qup2 8 0>;
+		cam_vio-supply  = <&tca6418_qup2 9 0>;
+		cam_vana-supply = <&tca6418_qup2 7 0>;
+		cam_vcustom1-supply = <&tca6418_qup2 13 0>;
+		qcom,cam-vreg-name = "cam_vdig", "cam_vio", "cam_vana", "cam_vcustom1";
+		qcom,cam-vreg-type = <2 2 2 2>;
+		qcom,cam-vreg-min-voltage = <1200000 1800000 2850000 0>;
+		qcom,cam-vreg-max-voltage = <1200000 1800000 2850000 0>;
+		qcom,cam-vreg-op-mode = <0 0 0 0>; // uA
+		qcom,cam-vreg-gpios-index = <4 2 3 5>;
+		qcom,gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk1_default>;
+		pinctrl-1 = <&cam_sensor_mclk1_sleep>;
+		gpios = <&msm_gpio 27  0>,
+			<&tca6418_qup2 12 0>,
+			<&tca6418_qup2 9 0>,
+			<&tca6418_qup2 7 0>,
+			<&tca6418_qup2 8 0>,
+			<&tca6418_qup2 13 0>;
+		qcom,gpio-reset   = <1>;
+		qcom,gpio-custom1 = <5>;
+		qcom,gpio-req-tbl-num   = <0 1 2 3 4 5>;
+		qcom,gpio-req-tbl-flags = <1 0 0 0 0 0>;
+		qcom,gpio-req-tbl-label = "CAMIF_MCLK1",
+			"CAM_RESET1",
+			"CAM_IO_EN",
+			"CAM1_A2V8",
+			"CAM1_D1V2",
+			"CAM1_CUSTOM1";
+		qcom,csi-lane-assign = <0x4320>;
+		qcom,csi-lane-mask   = <0x7>; // 2-lane
+		qcom,sensor-position = <1>;
+		qcom,sensor-mode = <1>;
+		qcom,cci-master = <0>;
+		status = "ok";
+		clocks = <&clock_gcc clk_mclk1_clk_src>,
+				<&clock_gcc clk_gcc_camss_mclk1_clk>;
+		clock-names = "cam_src_clk", "cam_clk";
+		qcom,clock-rates = <24000000 0>;
+	};
+
+
+	qcom,camera@0 {
+		cell-index = <0>;
+		compatible = "qcom,camera";
+		reg = <0x0>;
+		qcom,csiphy-sd-index = <0>;
+		qcom,csid-sd-index = <0>;
+		qcom,mount-angle = <90>;
+		qcom,led-flash-src = <&led_flash0>;
+		qcom,actuator-src = <&actuator0>;
+		qcom,ois-src = <&ois0>;
+		qcom,eeprom-src = <&eeprom0>;
+		cam_vio-supply = <&tca6418_qup2 9 0>;
+		cam_vana-supply = <&tca6418_qup2 0 0>;
+		cam_vdig-supply = <&tca6418_qup2 2 0>;
+		cam_vaf-supply = <&tca6418_qup2 4 0>;
+		cam_v_custom2-supply = <&tca6418_qup2 3 0>;
+		cam_v_custom1-supply = <&tca6418_qup2 1 0>;
+		qcom,cam-vreg-name = "cam_vio", "cam_vana", "cam_vdig", "cam_vaf", "cam_v_custom2", "cam_v_custom1";
+		qcom,cam-vreg-type = <2 2 2 2 2 2>;
+		qcom,cam-vreg-min-voltage = <1800000 2850000 1050000 2850000 2850000 1800000>;
+		qcom,cam-vreg-max-voltage = <1800000 2850000 1050000 2850000 2850000 1800000>;
+		qcom,cam-vreg-op-mode = <0 0 0 0 0 0>;
+		qcom,cam-vreg-gpios-index = <7 3 2 4 6 5>;
+		qcom,gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk0_default>;
+		pinctrl-1 = <&cam_sensor_mclk0_sleep>;
+		gpios = <&msm_gpio 26 0>,
+			<&tca6418_qup2 10 0>,
+			<&tca6418_qup2 2 0>,
+			<&tca6418_qup2 0 0>,
+			<&tca6418_qup2 4 0>,
+			<&tca6418_qup2 1 0>,
+			<&tca6418_qup2 3 0>,
+			<&tca6418_qup2 9 0>,
+			<&tca6418_qup2 13 0>,
+			<&tca6418_qup2 7 0>;
+		qcom,gpio-reset = <1>;
+		//qcom,gpio-vdig = <2>;
+		//qcom,gpio-vana = <3>;
+		//qcom,gpio-vaf = <4>;
+		//qcom,gpio-custom1 = <5>;
+		//qcom,gpio-custom2 = <6>;
+		//qcom,gpio-vio = <7>;
+		qcom,gpio-standby = <8>;
+		qcom,gpio-custom1 = <9>;
+		qcom,gpio-req-tbl-num = <0 1 2 3 4 5 6 7 8 9>;
+		qcom,gpio-req-tbl-flags = <1 0 0 0 0 0 0 0 0 0>;
+		qcom,gpio-req-tbl-label = "CAMIF_MCLK0",
+					"CAM0_RESET0",
+					"CAM0_VDIG",
+					"CAM0_VANA",
+					"CAM0_VAF",
+					"CAM0_A1V8",
+					"CAM0_DRV",
+					"CAM0_IO",
+					"CAM_SEL",
+					"CAM_SEL_E";
+		//qcom,csi-lane-assign = <0x4320>;
+		//qcom,csi-lane-mask = <0x1F>;
+		qcom,sensor-position = <0>;
+		qcom,sensor-mode = <0>;
+		qcom,cci-master = <0>;
+		status = "ok";
+		clocks = <&clock_gcc clk_mclk0_clk_src>,
+				<&clock_gcc clk_gcc_camss_mclk0_clk>;
+		clock-names = "cam_src_clk", "cam_clk";
+		qcom,clock-rates = <24000000 0>;
+	};
+
+	qcom,camera@1 {
+		cell-index = <1>;
+#if 0
+		compatible = "htc,ov5675_htc";
+#else
+		compatible = "qcom,camera";
+#endif
+		reg = <0x1>;
+		qcom,slave-id = <0x6C 0x300b 0x5675>;
+		qcom,csiphy-sd-index = <1>;
+		qcom,csid-sd-index = <1>;
+		qcom,mount-angle = <270>;
+		qcom,led-flash-src = <&led_flash1>;
+		qcom,eeprom-src = <&eeprom1>;
+		qcom,sensor-name = "ov5675_htc";
+		cam_vdig-supply = <&tca6418_qup2 6 0>;
+		cam_vio-supply  = <&tca6418_qup2 9 0>;
+		cam_vana-supply = <&tca6418_qup2 5 0>;
+		qcom,cam-vreg-name = "cam_vdig", "cam_vio", "cam_vana";
+		qcom,cam-vreg-type = <2 2 2>;
+		qcom,cam-vreg-min-voltage = <1200000 1800000 2850000>;
+		qcom,cam-vreg-max-voltage = <1200000 1800000 2850000>;
+		qcom,cam-vreg-op-mode = <0 0 0>; // uA
+		qcom,cam-vreg-gpios-index = <4 2 3>;
+		qcom,gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk2_default>;
+		pinctrl-1 = <&cam_sensor_mclk2_sleep>;
+		gpios = <&msm_gpio 28  0>,
+			<&tca6418_qup2 11 0>,
+			<&tca6418_qup2 9 0>,
+			<&tca6418_qup2 5 0>,
+			<&tca6418_qup2 6 0>,
+			<&tca6418_qup2 14 0>;
+		qcom,gpio-reset   = <1>;
+		qcom,gpio-custom2 = <5>;
+		qcom,gpio-req-tbl-num   = <0 1 2 3 4 5>;
+		qcom,gpio-req-tbl-flags = <1 0 0 0 0 0>;
+		qcom,gpio-req-tbl-label = "CAMIF_MCLK2",
+			"CAM_RESET1",
+			"CAM_IO_EN",
+			"CAM1_A2V8",
+			"CAM1_D1V2",
+			"CAM1_CUSTOM2";
+		qcom,csi-lane-assign = <0x4320>;
+		qcom,csi-lane-mask   = <0x7>; // 2-lane
+		qcom,sensor-position = <1>;
+		qcom,sensor-mode = <1>;
+		qcom,cci-master = <1>;
+		status = "ok";
+		clocks = <&clock_gcc clk_mclk2_clk_src>,
+			<&clock_gcc clk_gcc_camss_mclk2_clk>;
+		clock-names = "cam_src_clk", "cam_clk";
+		qcom,clock-rates = <24000000 0>;
+	};
+
+	qcom,camera@2 {
+		cell-index = <2>;
+#if 0
+		compatible = "htc,ov5675_htc_slave";
+#else
+		compatible = "qcom,camera";
+#endif
+		reg = <0x2>;
+		qcom,slave-id = <0x6C 0x300b 0x5675>;
+		qcom,csiphy-sd-index = <0>;
+		qcom,csid-sd-index = <0>;
+		qcom,mount-angle = <270>;
+		qcom,eeprom-src = <&eeprom2>;
+		qcom,sensor-name = "ov5675_htc_slave";
+		cam_vdig-supply = <&tca6418_qup2 8 0>;
+		cam_vio-supply  = <&tca6418_qup2 9 0>;
+		cam_vana-supply = <&tca6418_qup2 7 0>;
+		qcom,cam-vreg-name = "cam_vdig", "cam_vio", "cam_vana";
+		qcom,cam-vreg-type = <2 2 2>;
+		qcom,cam-vreg-min-voltage = <1200000 1800000 2850000>;
+		qcom,cam-vreg-max-voltage = <1200000 1800000 2850000>;
+		qcom,cam-vreg-op-mode = <0 0 0>; // uA
+		qcom,cam-vreg-gpios-index = <4 2 3>;
+		qcom,gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk1_default>;
+		pinctrl-1 = <&cam_sensor_mclk1_sleep>;
+		gpios = <&msm_gpio 27  0>,
+			<&tca6418_qup2 12 0>,
+			<&tca6418_qup2 9 0>,
+			<&tca6418_qup2 7 0>,
+			<&tca6418_qup2 8 0>,
+			<&tca6418_qup2 13 0>,
+			<&tca6418_qup2 15 0>;
+		qcom,gpio-reset   = <1>;
+		qcom,gpio-custom1 = <5>;
+		qcom,gpio-custom2 = <6>;
+		qcom,gpio-req-tbl-num   = <0 1 2 3 4 5 6>;
+		qcom,gpio-req-tbl-flags = <1 0 0 0 0 0 0>;
+		qcom,gpio-req-tbl-label = "CAMIF_MCLK1",
+			"CAM_RESET1",
+			"CAM_IO_EN",
+			"CAM2_A2V8",
+			"CAM2_D1V2",
+			"CAM2_CUSTOM1",
+			"CAM2_CUSTOM2";
+		qcom,csi-lane-assign = <0x4320>;
+		qcom,csi-lane-mask   = <0x7>; // 2-lane
+		qcom,sensor-position = <1>;
+		qcom,sensor-mode = <1>;
+		qcom,cci-master = <0>;
+		status = "ok";
+		clocks = <&clock_gcc clk_mclk1_clk_src>,
+				<&clock_gcc clk_gcc_camss_mclk1_clk>;
+		clock-names = "cam_src_clk", "cam_clk";
+		qcom,clock-rates = <24000000 0>;
+	};
+};

@@ -1,0 +1,27 @@
+
+
+&tlmm_pinmux {
+	hall_pinctrl_hay {
+		qcom,pins = <&gp 105>, <&gp 102>;
+		qcom,pin-func = <0>;
+		qcom,num-grp-pins = <2>;
+		label = "hall_pinctrl_hay";
+		hall_pinctrl_hay_active: hall_pinctrl_hay_active {
+			drive-strength = <2>; /* 2 mA */
+			bias-pull-up; /* pull up*/
+			input-enable;
+		};
+	};
+};
+
+&soc {
+	hall_ak8789 {
+		compatible = "hall_sensor,ak8789";
+		hall,att_used = <2>;
+		hall,att_gpio = <&msm_gpio 105 0>;
+		hall,att_gpio_s = <&msm_gpio 102 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&hall_pinctrl_hay_active>;
+		hall,SW_timer_debounce_n = <75>;
+	};
+};

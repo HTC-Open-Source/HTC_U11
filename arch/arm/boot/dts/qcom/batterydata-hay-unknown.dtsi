@@ -1,0 +1,66 @@
+/* Copyright (c) 2013-2014, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+qcom,hay-unknown-batterydata {
+	qcom,max-voltage-uv = <4400000>;
+	qcom,nom-batt-capacity-mah = <3830>;
+	qcom,batt-id-kohm = <22>;
+	qcom,battery-beta = <4360>;
+	qcom,battery-type = "hay_id_unknown";
+	qcom,chg-rslow-comp-c1 = <3122133>;
+	qcom,chg-rslow-comp-c2 = <3877571>;
+	qcom,chg-rs-to-rslow = <894457>;
+	qcom,chg-rslow-comp-thr = <0x99>;
+	qcom,checksum = <0xDCA7>;
+	qcom,gui-version = "PMI8950GUI - 2.0.0.16";
+
+	qcom,v-cutoff-uv = <3300000>;
+	qcom,chg-term-ua = <100000>;
+	htc,batt_id = <255>;
+	htc,id_raw_min = <(-1)>;
+	htc,id_raw_max = <(-1)>;
+
+	qcom,fg-profile-data = [
+		 E1 83 D7 7C
+		 1E 81 46 77
+		 5E 83 19 6D
+		 57 88 56 8F
+		 5B 82 ED 93
+		 31 B5 90 C0
+		 52 16 F2 83
+		 F4 7C 0E 81
+		 F0 76 57 83
+		 B3 63 6E 80
+		 1D 8D 52 82
+		 A0 99 F3 BC
+		 E2 C9 55 0E
+		 61 0F A2 5A
+		 14 70 B8 FE
+		 43 3D 23 3D
+		 3F 21 00 00
+		 FE 46 9B 39
+		 1E 2A 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 8C 6A F2 69
+		 D7 70 66 83
+		 BD 6E C3 60
+		 1B 6B F1 80
+		 19 6D 1B 59
+		 BF 7D 38 A9
+		 17 ED 5B 48
+		 5D A0 71 0C
+		 28 00 FF 36
+		 F0 11 30 03
+		 00 00 00 0C
+	];
+};

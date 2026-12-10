@@ -1,0 +1,106 @@
+
+/* NEW for Harmony (8976) fingerprint XA board */
+
+/* IO extender GPIO pinctrl setting : Reset & Power pin */
+&tca6418 {
+
+   fp_io_pinctrl_reset {
+       fp_io_reset_low: fp_io_reset_low {
+           config {
+               pins = "gpio0";
+               bias-disable;
+               output-low;
+           };
+       };
+       fp_io_reset_high: fp_io_reset_high {
+           config {
+               pins = "gpio0";
+               bias-disable;
+               output-high;
+           };
+       };
+    };
+
+    fp_io_pinctrl_power {
+       fp_io_power_low: fp_io_power_low {
+           config {
+               pins = "gpio4";
+               bias-disable;
+               output-low;
+           };
+       };
+       fp_io_power_high: fp_io_power_high {
+           config {
+               pins = "gpio4";
+               bias-disable;
+               output-high;
+           };
+       };
+    };
+
+};
+
+&tlmm_pinmux {
+    fp_io_irq_active {
+        qcom,pins = <&gp 106>;
+        qcom,num-grp-pins = <1>; 
+        qcom,pin-func = <0>; 
+        label = "fp_irq";
+
+        fp_io_irq_active: fp_io_irq_active {
+                drive-strength = <2>; 
+                bias-pull-down;
+        };
+    };  
+};
+
+&soc{
+    fp_fpc1020 {
+        compatible = "fpc,fpc1272";
+        interrupt-parent  = <&msm_gpio>;
+        interrupts        = <106 0x0>;
+        fp_gpio_irq = <&msm_gpio 106 0>;
+        fp_gpio_id = <&msm_gpio 140 0>;  
+        fp_gpio_rst = <&tca6418 0 0>;   /* IOextender Gpio */
+        fp_gpio_pwr = <&tca6418 4 0>;
+        fpc,enable-on-boot;
+        /delete-property/ fpc,enable-wakeup;
+        htc,use_io_extender;
+        fpc,event-type = <4>;
+        fpc,event-code = <4>;
+        pinctrl-names     = "fp_io_irq_active", 
+                            "fp_io_reset_low",
+                            "fp_io_reset_high",
+                            "fp_io_power_low",
+                            "fp_io_power_high";
+        pinctrl-0         = <&fp_io_irq_active>;
+        pinctrl-1         = <&fp_io_reset_low>;
+        pinctrl-2         = <&fp_io_reset_high>;
+        pinctrl-3         = <&fp_io_power_low>;
+        pinctrl-4         = <&fp_io_power_high>;
+        status = "okay";
+    };
+
+    goodix_fp {
+        compatible = "goodix,fingerprint";
+        interrupt-parent  = <&msm_gpio>;
+        interrupts        = <106 0x0>;
+        fp-gpio-reset = <&tca6418 0 0>; /* IOextender GPIO */
+        fp-gpio-irq = <&msm_gpio 106 0>;
+        /* fp-gpio-power = <&tca6418 4 0>; Goodix module doesn't need 1.8V */
+        pinctrl-names     = "fp_io_irq_active", 
+                            "fp_io_reset_low",
+                            "fp_io_reset_high",
+                            "fp_io_power_low",
+                            "fp_io_power_high";
+        pinctrl-0         = <&fp_io_irq_active>;
+        pinctrl-1         = <&fp_io_reset_low>;
+        pinctrl-2         = <&fp_io_reset_high>;
+        pinctrl-3         = <&fp_io_power_low>;
+        pinctrl-4         = <&fp_io_power_high>;
+        status = "okay";
+     };
+
+};
+
+

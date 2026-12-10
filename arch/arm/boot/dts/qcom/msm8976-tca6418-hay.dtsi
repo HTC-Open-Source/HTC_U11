@@ -1,0 +1,64 @@
+&i2c_1 {
+	status = "ok";
+	tca6418_i2c: tca6418-i2c@34 {
+		compatible = "ti,tca6418-i2c";
+		reg = <0x34>;
+		pinctrl = <&tca6418>;
+	};
+};
+
+&i2c_2 {
+	status = "ok";
+	tca6418_i2c_qup2: tca6418-i2c-qup2@34 {
+		compatible = "ti,tca6418-i2c";
+		reg = <0x34>;
+		pinctrl = <&tca6418_qup2>;
+	};
+};
+
+&soc {
+	tca6418: tca6418-pinctrl {
+		compatible = "ti,tca6418-pinctrl";
+		#gpio-cells = <2>;
+		label = "tca6418-gpio";
+		i2c-client = <&tca6418_i2c>;
+		io_ext_rst = <&msm_gpio 34 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&io_ext_int_pin_in_pu>;
+	};
+	tca6418_qup2: tca6418-pinctrl-qup2 {
+		compatible = "ti,tca6418-pinctrl";
+		#gpio-cells = <2>;
+		label = "tca6418-gpio-qup2";
+		i2c-client = <&tca6418_i2c_qup2>;
+		io_ext_rst = <&msm_gpio 69 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&io_ext2_int_pin_in_pu>;
+	};
+};
+
+&tlmm_pinmux {
+	io_ext_int_pin {
+		qcom,pins = <&gp 135>;
+		qcom,num-grp-pins = <1>;
+		qcom,pin-func = <0>;
+		label = "io_ext_int_pin";
+		io_ext_int_pin_in_pu: io_ext_int_pin_in_pu {
+			driver-strength = <2>;  /* 2 mA */
+			bias-pull-up;     /* PULL UP */
+			input-enable;
+		};
+	};
+
+	io_ext2_int_pin {
+		qcom,pins = <&gp 36>;
+		qcom,num-grp-pins = <1>;
+		qcom,pin-func = <0>;
+		label = "io_ext2_int_pin";
+		io_ext2_int_pin_in_pu: io_ext2_int_pin_in_pu {
+			driver-strength = <2>;  /* 2 mA */
+			bias-pull-up;     /* PULL UP */
+			input-enable;
+                };
+        };
+};

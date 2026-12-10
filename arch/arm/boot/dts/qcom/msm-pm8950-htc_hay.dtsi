@@ -1,0 +1,62 @@
+&soc {
+	qcom,sensor-information {
+		hay_sensor_information0: hay,sensor-information-0 {
+			qcom,sensor-type = "adc";
+			qcom,sensor-name = "msm_therm";
+		};
+	};
+};
+
+&spmi_bus {
+	qcom,pm8950@0 {
+		pm8950_mpps: mpps {
+			mpp@a100 {
+				/* MPP2 - HAY MSM_THERM config */
+				reg = <0xa100 0x100>;
+				qcom,pin-num = <2>;
+				qcom,mode = <4>; /* AIN input */
+				qcom,ain-route = <1>; /* AMUX 6 */
+				qcom,master-en = <1>; /* Enable MPP */
+				qcom,src-sel = <0>; /* Function constant */
+				status= "ok";
+			};
+
+			mpp@a300 {
+				/* MPP4 - HAY CASE_THERM config */
+				reg = <0xa300 0x100>;
+				qcom,pin-num = <4>;
+				qcom,mode = <4>; /* AIN input */
+				qcom,ain-route = <3>; /* AMUX 8 */
+				qcom,master-en = <1>; /* Enable MPP */
+				qcom,src-sel = <0>; /* Function constant */
+				status= "ok";
+			};
+		};
+
+		pm8950_vadc: vadc@3100 {
+			chan@11 {
+				label = "msm_therm";
+				reg = <0x11>;
+				qcom,decimation = <0>;
+				qcom,pre-div-channel-scaling = <0>;
+				qcom,calibration-type = "ratiometric";
+				qcom,scale-function = <2>;
+				qcom,hw-settle-time = <2>;
+				qcom,fast-avg-setup = <0>;
+				qcom,vadc-thermal-node;
+			};
+
+			chan@13 {
+				label = "case_therm";
+				reg = <0x13>;
+				qcom,decimation = <0>;
+				qcom,pre-div-channel-scaling = <0>;
+				qcom,calibration-type = "ratiometric";
+				qcom,scale-function = <2>;
+				qcom,hw-settle-time = <2>;
+				qcom,fast-avg-setup = <0>;
+				qcom,vadc-thermal-node;
+			};
+		};
+	};
+};

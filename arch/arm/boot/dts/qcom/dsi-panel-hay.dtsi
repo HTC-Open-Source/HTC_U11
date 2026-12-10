@@ -1,0 +1,348 @@
+&mdss_mdp {
+	dsi_hay_tianma_vid: qcom,mdss_dsi_hay_tianma_1080p_video {
+		qcom,mdss-dsi-panel-name = "Harmony 1080p Tianma nt36672 5.99 video mode DSI panel";
+		qcom,mdss-dsi-panel-controller = <&mdss_dsi0>;
+		qcom,mdss-dsi-panel-type = "dsi_video_mode";
+		qcom,mdss-dsi-panel-destination = "display_1";
+		qcom,mdss-dsi-panel-framerate = <60>;
+		qcom,mdss-dsi-virtual-channel-id = <0>;
+		qcom,mdss-dsi-stream = <0>;
+		qcom,mdss-dsi-panel-width = <1080>;
+		qcom,mdss-dsi-panel-height = <2160>;
+		qcom,mdss-dsi-h-front-porch = <13>;
+		qcom,mdss-dsi-h-back-porch = <62>;
+		qcom,mdss-dsi-h-pulse-width = <20>;
+		qcom,mdss-dsi-h-sync-skew = <0>;
+		qcom,mdss-dsi-v-back-porch = <4>;
+		qcom,mdss-dsi-v-front-porch = <4>;
+		qcom,mdss-dsi-v-pulse-width = <2>;
+		qcom,mdss-dsi-h-left-border = <0>;
+		qcom,mdss-dsi-h-right-border = <0>;
+		qcom,mdss-dsi-v-top-border = <0>;
+		qcom,mdss-dsi-v-bottom-border = <0>;
+		qcom,mdss-dsi-bpp = <24>;
+		qcom,mdss-dsi-color-order = "rgb_swap_rgb";
+		qcom,mdss-dsi-underflow-color = <0xff>;
+		qcom,mdss-dsi-border-color = <0>;
+		qcom,mdss-dsi-on-command = [
+			/***** CABC setting start *****/
+			15 01 00 00 00 00 02 FF 23
+			15 00 00 00 00 00 02 FB 01
+			15 00 00 00 00 00 02 00 90
+			15 00 00 00 00 00 02 07 00
+			15 00 00 00 00 00 02 08 0C
+			15 00 00 00 00 00 02 09 00
+			/* CABC_PWM */
+			15 00 00 00 00 00 02 45 FF
+			15 00 00 00 00 00 02 46 FE
+			15 00 00 00 00 00 02 47 FC
+			15 00 00 00 00 00 02 48 FA
+			15 00 00 00 00 00 02 49 FA
+			15 00 00 00 00 00 02 4A F5
+			15 00 00 00 00 00 02 4B F0
+			15 00 00 00 00 00 02 4C E9
+			15 00 00 00 00 00 02 4D E4
+			15 00 00 00 00 00 02 4E DC
+			15 00 00 00 00 00 02 4F D2
+			15 00 00 00 00 00 02 50 C8
+			15 00 00 00 00 00 02 51 C3
+			15 00 00 00 00 00 02 52 BE
+			15 00 00 00 00 00 02 53 B9
+			15 00 00 00 00 00 02 54 B4
+			/* CABC_MOV_PWM */
+			15 00 00 00 00 00 02 58 FF
+			15 00 00 00 00 00 02 59 FC
+			15 00 00 00 00 00 02 5A FC
+			15 00 00 00 00 00 02 5B FA
+			15 00 00 00 00 00 02 5C FA
+			15 00 00 00 00 00 02 5D F5
+			15 00 00 00 00 00 02 5E F0
+			15 00 00 00 00 00 02 5F E9
+			15 00 00 00 00 00 02 60 E4
+			15 00 00 00 00 00 02 61 DC
+			15 00 00 00 00 00 02 62 D2
+			15 00 00 00 00 00 02 63 C8
+			15 00 00 00 00 00 02 64 BE
+			15 00 00 00 00 00 02 65 AA
+			15 00 00 00 00 00 02 66 96
+			15 00 00 00 00 00 02 67 66
+			/* DEMMING */
+			15 00 00 00 00 00 02 05 32
+			/* APL */
+			15 00 00 00 00 00 02 10 7F
+			15 00 00 00 00 00 02 11 01
+			15 00 00 00 00 00 02 12 44
+			15 01 00 00 00 00 02 FF 10
+			15 00 00 00 00 00 02 FB 01
+			39 00 00 00 00 00 03 51 0F FF
+			15 00 00 00 00 00 02 53 2C
+			15 00 00 00 00 00 02 55 82
+			/***** CABC setting end *****/
+			/***** vivid color mode start *****/
+			15 01 00 00 00 00 02 FF 10
+			/* vivid color enable */
+			15 00 00 00 00 00 02 9D 00
+			/* vivid color setting */
+			15 00 00 00 00 00 02 97 00
+			15 00 00 00 00 00 02 98 00
+			15 00 00 00 00 00 02 99 EF
+			15 00 00 00 00 00 02 9C 4C
+			15 00 00 00 00 00 02 89 01
+			/* CM enable */
+			15 01 00 00 00 00 02 FF 10
+			15 00 00 00 00 00 02 55 82
+			/* CM setting 2 */
+			15 01 00 00 00 00 02 FF 22
+			15 00 00 00 00 00 02 00 40
+			15 00 00 00 00 00 02 01 4A
+			15 00 00 00 00 00 02 02 4E
+			15 00 00 00 00 00 02 03 50
+			15 00 00 00 00 00 02 04 52
+			15 00 00 00 00 00 02 05 56
+			15 00 00 00 00 00 02 06 5C
+			15 00 00 00 00 00 02 07 64
+			15 00 00 00 00 00 02 08 64
+			15 00 00 00 00 00 02 09 60
+			15 00 00 00 00 00 02 0A 5A
+			15 00 00 00 00 00 02 0B 53
+			15 00 00 00 00 00 02 0C 4E
+			15 00 00 00 00 00 02 0D 4A
+			15 00 00 00 00 00 02 0E 46
+			15 00 00 00 00 00 02 0F 44
+			15 00 00 00 00 00 02 10 42
+			15 00 00 00 00 00 02 11 50
+			15 00 00 00 00 00 02 12 60
+			15 00 00 00 00 00 02 13 70
+			15 00 00 00 00 00 02 14 58
+			15 00 00 00 00 00 02 15 68
+			15 00 00 00 00 00 02 16 78
+			15 00 00 00 00 00 02 17 00
+			15 00 00 00 00 00 02 18 40
+			15 00 00 00 00 00 02 19 40
+			15 00 00 00 00 00 02 1A 40
+			15 00 00 00 00 00 02 1B 40
+			15 00 00 00 00 00 02 1C 40
+			15 00 00 00 00 00 02 1D 3F
+			15 00 00 00 00 00 02 1E 3D
+			15 00 00 00 00 00 02 1F 3C
+			15 00 00 00 00 00 02 20 3A
+			15 00 00 00 00 00 02 21 3A
+			15 00 00 00 00 00 02 22 3A
+			15 00 00 00 00 00 02 23 3A
+			15 00 00 00 00 00 02 24 3A
+			15 00 00 00 00 00 02 25 3B
+			15 00 00 00 00 00 02 26 3D
+			15 00 00 00 00 00 02 27 3E
+			15 00 00 00 00 00 02 28 40
+			15 00 00 00 00 00 02 2D 00
+			15 00 00 00 00 00 02 2F 40
+			15 00 00 00 00 00 02 30 40
+			15 00 00 00 00 00 02 31 40
+			15 00 00 00 00 00 02 32 40
+			15 00 00 00 00 00 02 33 40
+			15 00 00 00 00 00 02 34 40
+			15 00 00 00 00 00 02 35 40
+			15 00 00 00 00 00 02 36 40
+			15 00 00 00 00 00 02 37 44
+			15 00 00 00 00 00 02 38 48
+			15 00 00 00 00 00 02 39 4C
+			15 00 00 00 00 00 02 3A 50
+			15 00 00 00 00 00 02 3B 54
+			15 00 00 00 00 00 02 3D 5A
+			15 00 00 00 00 00 02 3F 5F
+			15 00 00 00 00 00 02 40 5C
+			15 00 00 00 00 00 02 41 5C
+			15 00 00 00 00 00 02 42 40
+			15 00 00 00 00 00 02 43 40
+			15 00 00 00 00 00 02 44 40
+			15 00 00 00 00 00 02 45 40
+			15 00 00 00 00 00 02 46 40
+			15 00 00 00 00 00 02 47 3D
+			15 00 00 00 00 00 02 48 3A
+			15 00 00 00 00 00 02 49 37
+			15 00 00 00 00 00 02 4A 34
+			15 00 00 00 00 00 02 4B 34
+			15 00 00 00 00 00 02 4C 34
+			15 00 00 00 00 00 02 4D 34
+			15 00 00 00 00 00 02 4E 34
+			15 00 00 00 00 00 02 4F 37
+			15 00 00 00 00 00 02 50 39
+			15 00 00 00 00 00 02 51 3D
+			15 00 00 00 00 00 02 52 40
+			15 00 00 00 00 00 02 53 01
+			15 00 00 00 00 00 02 54 00
+			15 00 00 00 00 00 02 55 88
+			15 00 00 00 00 00 02 56 7E
+			15 00 00 00 00 00 02 58 C0
+			15 00 00 00 00 00 02 59 BF
+			15 00 00 00 00 00 02 5A C0
+			15 00 00 00 00 00 02 5B C0
+			15 00 00 00 00 00 02 5C BE
+			15 00 00 00 00 00 02 5D C0
+			15 00 00 00 00 00 02 5E C0
+			15 00 00 00 00 00 02 5F C0
+			15 00 00 00 00 00 02 60 C0
+			15 00 00 00 00 00 02 61 C0
+			15 00 00 00 00 00 02 62 C0
+			15 00 00 00 00 00 02 63 C0
+			15 00 00 00 00 00 02 64 C0
+			15 00 00 00 00 00 02 65 43
+			15 00 00 00 00 00 02 66 40
+			15 00 00 00 00 00 02 67 40
+			15 00 00 00 00 00 02 68 40
+			15 00 00 00 00 00 02 69 40
+			15 00 00 00 00 00 02 6A 40
+			15 00 00 00 00 00 02 6B 40
+			15 00 00 00 00 00 02 6C 40
+			15 00 00 00 00 00 02 6D C0
+			15 00 00 00 00 00 02 6E 38
+			15 00 00 00 00 00 02 6F C6
+			15 00 00 00 00 00 02 70 00
+			15 00 00 00 00 00 02 71 C0
+			15 00 00 00 00 00 02 72 3F
+			15 00 00 00 00 00 02 73 1D
+			15 00 00 00 00 00 02 74 06
+			15 00 00 00 00 00 02 75 0C
+			15 00 00 00 00 00 02 76 03
+			15 00 00 00 00 00 02 77 09
+			15 00 00 00 00 00 02 78 0F
+			15 00 00 00 00 00 02 79 68
+			15 00 00 00 00 00 02 7A 88
+			15 00 00 00 00 00 02 83 01
+			15 00 00 00 00 00 02 84 29
+			15 00 00 00 00 00 02 85 34
+			15 00 00 00 00 00 02 86 40
+			15 00 00 00 00 00 02 87 40
+			15 00 00 00 00 00 02 88 40
+			15 00 00 00 00 00 02 89 34
+			15 00 00 00 00 00 02 8A 24
+			15 00 00 00 00 00 02 8B 30
+			15 00 00 00 00 00 02 8C 44
+			15 00 00 00 00 00 02 8D 23
+			15 00 00 00 00 00 02 8E 31
+			15 00 00 00 00 00 02 8F 4A
+			15 00 00 00 00 00 02 90 4B
+			15 00 00 00 00 00 02 91 44
+			15 00 00 00 00 00 02 92 48
+			15 00 00 00 00 00 02 93 44
+			15 00 00 00 00 00 02 94 40
+			15 00 00 00 00 00 02 95 35
+			15 00 00 00 00 00 02 96 4F
+			15 00 00 00 00 00 02 97 26
+			15 00 00 00 00 00 02 98 40
+			15 00 00 00 00 00 02 99 2D
+			15 00 00 00 00 00 02 9A 40
+			15 00 00 00 00 00 02 9B C0
+			15 00 00 00 00 00 02 9C 40
+			15 00 00 00 00 00 02 9D 40
+			15 00 00 00 00 00 02 9E 3D
+			15 00 00 00 00 00 02 9F 38
+			15 00 00 00 00 00 02 A0 29
+			15 00 00 00 00 00 02 A2 20
+			15 00 00 00 00 00 02 B3 00
+			15 00 00 00 00 00 02 B7 00
+			15 00 00 00 00 00 02 B8 00
+			15 00 00 00 00 00 02 FB 01
+			/***** vivid color mode end *****/
+			15 01 00 00 00 00 02 FF 10
+			15 00 00 00 00 00 02 35 00
+			05 01 00 00 78 00 02 11 00
+			05 01 00 00 28 00 02 29 00
+		];
+		qcom,mdss-dsi-off-command = [
+			15 01 00 00 00 00 02 FF 10
+			05 01 00 00 32 00 02 28 00
+			05 01 00 00 64 00 02 10 00
+		];
+		htc,cabc-off-cmds = [
+			15 01 00 00 00 00 02 FF 10
+			15 01 00 00 00 00 02 FB 01
+			15 01 00 00 00 00 02 55 00
+		];
+		htc,cabc-ui-cmds = [
+			15 01 00 00 00 00 02 FF 10
+			15 01 00 00 00 00 02 FB 01
+			15 01 00 00 00 00 02 55 82
+		];
+		htc,cabc-video-cmds = [
+			15 01 00 00 00 00 02 FF 10
+			15 01 00 00 00 00 02 FB 01
+			15 01 00 00 00 00 02 55 83
+		];
+		qcom,ulps-enabled;
+		qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+		qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
+		qcom,mdss-dsi-h-sync-pulse = <0>;
+		qcom,mdss-dsi-traffic-mode = "non_burst_sync_event";
+		qcom,mdss-dsi-lane-map = "lane_map_0123";
+		qcom,mdss-dsi-bllp-eof-power-mode;
+		qcom,mdss-dsi-bllp-power-mode;
+		qcom,mdss-dsi-panel-broadcast-mode;
+		qcom,mdss-dsi-lane-0-state;
+		qcom,mdss-dsi-lane-1-state;
+		qcom,mdss-dsi-lane-2-state;
+		qcom,mdss-dsi-lane-3-state;
+		qcom,mdss-dsi-panel-timings = [F3 3A 26 00 6A 6E 2C 3C 2F 03 04 00];
+		qcom,mdss-dsi-t-clk-post = <0x02>;
+		qcom,mdss-dsi-t-clk-pre = <0x2D>;
+		qcom,mdss-dsi-bl-min-level = <1>;
+		qcom,mdss-dsi-bl-max-level = <4095>; /* 12 bit */
+		qcom,mdss-dsi-dma-trigger = "trigger_sw";
+		qcom,mdss-dsi-mdp-trigger = "none";
+		qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_i2c";
+		qcom,mdss-dsi-reset-sequence = <0 10>, <1 10>, <0 10>, <1 10>;
+		qcom,mdss-dsi-wr-mem-start = <0x2c>;
+		qcom,mdss-dsi-wr-mem-continue = <0x3c>;
+		qcom,mdss-dsi-lp11-init;
+
+		qcom,mdss-pan-physical-width-dimension  = <68>;
+		qcom,mdss-pan-physical-height-dimension = <136>;
+		qcom,cont-splash-enabled;
+
+		htc,brt-bl-table = <10 9>, <40 24>, <142 565>, <255 2730>;
+		htc,mdss-camera-blk = <167>;
+		htc,burst-on-level = <13>;
+		htc,burst-off-level = <12>;
+		htc,burst-bl-value = <3413>;
+		htc,rst-keep-high;
+		htc,dsi-pinctrl-swap;
+		htc,aod_support;
+	};
+};
+
+&tlmm_pinmux {
+	lcm_bias {
+		qcom,pins = <&gp 128>, <&gp 138>;
+		qcom,num-grp-pins = <2>;
+		qcom,pin-func = <0>;
+		label = "lcm_bias";
+		lcm_bias_active: active {
+			drive-strength = <2>; /* 2 mA */
+			bias-disable = <0>; /* no pull */
+			output-low;
+		};
+		lcm_bias_suspend: suspend {
+			drive-strength = <2>; /* 2 mA */
+			bias-disable = <0>; /* no pull */
+			input-enable;
+		};
+	};
+};
+
+&mdss_dsi0 {
+	pinctrl-names = "mdss_default", "mdss_sleep";
+	pinctrl-0 = <&lcm_bias_active>;
+	pinctrl-1 = <&lcm_bias_suspend>;
+
+	qcom,platform-reset-gpio = <&msm_gpio 51 0>;
+	htc,avddp5v-gpio = <&msm_gpio 128 0>;
+	htc,aveen5v-gpio = <&msm_gpio 138 0>;
+	htc,lp8556-hwen-gpio = <&tca6418 7 0>;
+
+	htc,rst-post-off-sleep = <1>;
+	htc,avddp5v-post-on-sleep = <1>;
+	htc,avddp5v-pre-off-sleep = <1>;
+	htc,aveen5v-post-on-sleep = <10>;
+	htc,aveen5v-pre-off-sleep = <1>;
+	htc,lp8556-hwen-post-on-sleep = <1>;
+};

@@ -1,0 +1,34 @@
+/* Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&soc {
+	htc,htc_nc_pins {
+		compatible = "htc,nc_pin";
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&nc_pins_in_pd>;
+	};
+};
+
+&tlmm_pinmux {
+	nc_pins_in_pd {
+		qcom,pins = <&gp 45>, <&gp 46>, <&gp 93>, <&gp 110>;
+		qcom,num-grp-pins = <4>;
+		qcom,pin-func = <0>;
+		label = "nc_pins_in_pd";
+		nc_pins_in_pd: nc_pins_in_pd {
+			driver-strength = <2>;  /* 2 mA */
+			bias-pull-down;     /* PULL DOWN */
+			input-enable;
+		};
+	};
+};

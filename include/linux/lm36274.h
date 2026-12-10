@@ -1,0 +1,37 @@
+#ifndef __LM36274_H
+#define __LM36274_H
+
+#define I2C_DEV_INFO(addr) \
+	{.dev_addr = addr >> 1, .client = NULL}
+
+#define LM36274_I2C_ADDRESS 0x11
+
+enum {
+	LM36274_REVISION_REG = 1,          
+	LM36274_BACKLIGHT_CONFIG_1_REG,    
+	LM36274_BACKLIGHT_CONFIG_2_REG,    
+	LM36274_BRIGHTNESS_LSB_REG,        
+	LM36274_BRIGHTNESS_MSB_REG,        
+	LM36274_BACKLIGHT_AUTO_FREQ_LOW,   
+	LM36274_BACKLIGHT_AUTO_FREQ_HIGH,  
+	LM36274_BACKLIGHT_EN_REG,          
+	LM36274_DISP_BIAS_CONFIG_1_REG,    
+	LM36274_DISP_BIAS_CONFIG_2_REG,    
+	LM36274_DISP_BIAS_CONFIG_3_REG,    
+	LM36274_LCM_BOOST_BIAS_REG,        
+	LM36274_VPOS_BIAS_REG,             
+	LM36274_VNEG_BIAS_REG,             
+	LM36274_FLAGS_REG,                 
+	LM36274_BACKLIGHT_OPTION_1_REG,    
+	LM36274_BACKLIGHT_OPTION_2_REG,    
+	LM36274_PWM_TO_DIGITAL_LSB,        
+	LM36274_PWM_TO_DIGITAL_MSB,        
+	LM36274_REG_MAX
+};
+
+int lm36274_init(void);
+void lm36274_enable(int enable);
+void lm36274_read_bytes(int addr, uint8_t *data);
+void lm36274_write_brightness(int brightness);
+
+#endif

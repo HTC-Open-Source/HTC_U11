@@ -1,0 +1,119 @@
+&tlmm_pinmux {
+		//EG_APO_RST
+        edge_rst {
+			qcom,pins = <&gp 64>;
+			qcom,num-grp-pins = <1>;
+			qcom,pin-func = <0>;
+			label = "edge_rst";
+			edge_rst_active: edge_rst_active {
+				driver-strength = <2>;  /* 2 mA */
+				bias-disable; /* No PULL */
+				output-high;
+			};
+			edge_rst_suspend:edge_rst_suspend {
+				driver-strength = <2>;  /* 2 mA */
+				bias-disable; /* No PULL */
+				output-low;
+			};
+        };
+
+        //EG_APO2CPU_INT
+        edge_int {
+			qcom,pins = <&gp 1>;
+			qcom,num-grp-pins = <1>;
+			qcom,pin-func = <0>;
+			label = "edge_int";
+			edge_int_active: edge_int_active {
+				driver-strength = <2>;  /* 2 mA */
+				bias-disable; /* No PULL */
+			};
+			edge_int_suspend:edge_int_suspend {
+				driver-strength = <2>;  /* 2 mA */
+				bias-disable; /* No PULL */
+			};
+        };
+
+        //EG_CPU2APO_INT
+        edge_override {
+			qcom,pins = <&gp 0>;
+			qcom,num-grp-pins = <1>;
+			qcom,pin-func = <0>;
+			label = "edge_override";
+			edge_override_active: edge_override_active {
+				driver-strength = <2>;  /* 2 mA */
+				bias-disable; /* No PULL */
+				output-high;
+			};
+			edge_override_suspend:edge_override_suspend {
+				driver-strength = <2>;  /* 2 mA */
+				bias-disable; /* No PULL */
+				output-low;
+			};
+        };
+
+        edge_SRIO_1V8 {
+			qcom,pins = <&gp 122>;  // V_SRIO_1V8 for i2c level shifter
+			qcom,num-grp-pins = <1>;
+			qcom,pin-func = <0>;
+			label = "edge_SRIO_1V8";
+			edge_SRIO_1V8_active: edge_SRIO_1V8_active {
+				driver-strength = <2>;  /* 2 mA */
+				bias-disable; /* No PULL */
+				output-high;
+			};
+        };
+};
+/*
+&pm8998_gpios {
+    gpio@d200 {                     // pm8998_gpios 19 ==> EG_3V3_EN
+        qcom,mode = <1>;            // Digital output
+        qcom,out-strength = <1>;    // Low drive strength
+        qcom,pull = <5>;            // No Pull
+        qcom,vin-sel = <1>;
+        qcom,src-sel = <0>;
+        qcom,invert = <0>;          // Disable invert
+        qcom,master-en = <1>;       // Enable GPIO
+        output-high;
+        status = "okay";
+    };
+};
+
+&pmi8998_gpios {
+    gpio@c000 {						//pmi8998_gpios 1  ==> i2c switch
+        reg = <0xc000 0x100>;
+        qcom,pin-num = <1>;
+        qcom,mode = <1>;            // Digital output
+        qcom,pull = <4>;            // Pull Down
+        qcom,src-sel = <0>;         // GPIO
+        qcom,master-en = <1>;       // Enable GPIO
+        qcom,vin-sel = <1>;
+        qcom,invert = <0>;
+        status = "okay";
+    };
+};
+*/
+&i2c_2 {
+    edge_xr15510@4a {
+        compatible       = "exar,xr15510";
+        reg              = <0x4a>;
+        interrupt-parent = <&msm_gpio>;
+        interrupts       = <1 0x2008>;
+        irq-gpio         = <&msm_gpio 1 0x00>;
+        reset-gpio       = <&msm_gpio 64 0x00>;
+        switch_reset     = <1>;
+        override-gpio    = <&msm_gpio 0 0x00>;
+        sel-gpio         = <&msm_gpio 50 0x00>;
+        pwren-gpio       = <&msm_gpio 63 0x00>;
+
+        pinctrl-names = "default", "edge_mux_active", "edge_mux_suspend";
+        pinctrl-0 = <&edge_SRIO_1V8_active>;
+        pinctrl-1 = <&edge_rst_active &edge_int_active &edge_override_active>;
+        pinctrl-2 = <&edge_rst_suspend &edge_int_suspend &edge_override_suspend>;
+        status = "okay";
+    };
+
+    edge_fw_flash@10 {
+        compatible = "exar,xr15510_fw_flash";
+        reg = <0x10>;
+    };
+};

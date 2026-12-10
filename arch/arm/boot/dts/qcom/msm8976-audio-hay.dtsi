@@ -1,0 +1,173 @@
+/* HAY Audio Config */
+
+&pmi8950_gpios {
+	gpio@c000 {
+		qcom,mode = <0>;	/* Digital input */
+		qcom,vin-sel = <0>;	/* 1.8 */
+		qcom,src-sel = <0>;	/* GPIO */
+		qcom,master-en = <1>;	/* Enable GPIO */
+		qcom,pull = <0>;
+		status = "ok";
+	};
+};
+
+
+&soc {
+	tlmm_pinmux: pinctrl@1000000 {
+		headset_pin {
+			qcom,pins = <&gp 35>, <&gp 130>, <&gp 131>;
+			qcom,num-grp-pins = <3>;
+			qcom,pin-func = <0>;
+			label = "headset-typec-gpio";
+			headset_pin_default: headset_pin_default {
+				drive-strength = <2>;   /* 2 MA */
+				bias-disable;           /* NO PULL */
+			};
+		};
+	};
+/*
+	i2c@7af8000 {
+		tas2557s@4c {
+			compatible = "ti,tas2557s";
+			reg = <0x4c>;
+			ti,cdc-reset-gpio = <&msm_gpio 62 0>;
+			ti,irq-gpio-left = <&msm_gpio 138 0>;
+			ti,irq-gpio-right = <&msm_gpio 138 0>;
+			ti,left-channel = <0x4c>;
+			ti,right-channel = <0x4c>;
+			ti,echo-ref = <1>;   // 0, left channel; 1, right channel; 2, both
+			ti,i2s-bits = <24>;   // support 16, 24, 32
+			ti,load = <0>;   // 0, 8Ohm; 1, 6Ohm; 2, 4Ohm
+			status = "ok";
+		};
+	};
+*/
+	i2c@7af8000 {
+		tas2557@4c {
+			#sound-dai-cells = <1>;
+			compatible = "ti,tas2557";
+			reg = <0x4c>;
+			ti,cdc-reset-gpio = <&tca6418 5 0>;
+			ti,irq-gpio = <&msm_gpio 67 0>;
+			ti,i2s-bits = <24>;   /* support 16, 24, 32 */
+			ti,bypass-tmax = <1>;   /* 0, not bypass; 1, bypass */
+			status = "ok";
+		};
+	};
+
+	sound-9335 {
+		qcom,audio-routing =
+			"RX_BIAS", "MCLK",
+			"AIF4 VI", "MCLK",
+			"AMIC2", "MIC BIAS2",
+			"MIC BIAS2", "Headset Mic",
+
+			"DMIC0", "MIC BIAS1",
+			"MIC BIAS1", "Digital Mic",
+			"DMIC1", "MIC BIAS1",
+			"MIC BIAS1", "Digital Mic",
+			"DMIC2", "MIC BIAS3",
+			"MIC BIAS3", "Digital Mic",
+			"DMIC3", "MIC BIAS3",
+			"MIC BIAS3", "Digital Mic",
+			"DMIC4", "MIC BIAS4",
+			"MIC BIAS4", "Digital Mic",
+			"DMIC5", "MIC BIAS4",
+			"MIC BIAS4", "Digital Mic",
+
+			"Lineout_1 amp", "LINEOUT1",
+
+			"AMIC3", "ANCLeft Headset Mic",
+			"ANCLeft Headset Mic", "MCLK",
+			"AMIC4", "ANCRight Headset Mic",
+			"ANCRight Headset Mic", "MCLK";
+
+		//MI2S pinctrl setting++
+		qcom,msm-gpios =
+			"quin_i2s",
+			"us_eu_gpio";
+		qcom,pinctrl-names =
+			"all_off",
+			"quin_i2s",
+			"us_eu_gpio_act",
+			"quin_us_eu_gpio_act";
+		pinctrl-names =
+			"all_off",
+			"quin_i2s",
+			"us_eu_gpio_act",
+			"quin_us_eu_gpio_act",
+			"default";
+		pinctrl-0 = <&pri_tlmm_lines_sus>;
+		pinctrl-1 = <&pri_tlmm_lines_act>;
+		pinctrl-2 = <&pri_tlmm_lines_sus>;
+		pinctrl-3 = <&pri_tlmm_lines_act>;
+		pinctrl-4 = <&headset_pin_default>;
+		qcom,msm-ext-pa = "quinary";
+		//MI2S pinctrl setting--
+		qcom,headset-jack-type-NO;
+		qcom,msm-mbhc-hphl-swh = <1>; /* HTC_AUD: 1 for NO, 0 for NC */
+		qcom,msm-mbhc-gnd-swh = <1>; /* HTC_AUD: 1 for NO, 0 for NC */
+
+		mbhc-swap-detect = <0>;
+
+		htc,aud_gpio_ids =
+			"htc,aud_typec_id1",
+			"htc,aud_typec_id2",
+			"htc,aud_usb_position";
+
+		htc,aud_gpio_switches =
+			"htc,hpmic_agnd_flip_en_s0",
+			"htc,hpmic_agnd_flip_en_s1",
+			"htc,miclr_flip_en",
+			"htc,miclr_dgnd_sw_en";
+
+		htc,aud_usb_position = <&msm_gpio 35 0>;
+		htc,aud_typec_id1 = <&msm_gpio 131 0>;
+		htc,aud_typec_id2 = <&msm_gpio 130 0>;
+
+		htc,hpmic_agnd_flip_en_s0= <&tca6418 10 0>;
+		htc,hpmic_agnd_flip_en_s1= <&tca6418 11 0>;
+		htc,miclr_flip_en = <&tca6418 16 0>;
+		htc,miclr_dgnd_sw_en = <&tca6418 12 0>;
+		htc,hsmic_2v85_en = <&tca6418 1 0>;
+
+		htc,usb_hph_fsa3030_sel0 = <&tca6418 13 0>;
+		htc,usb_hph_fsa3030_sel1 = <&tca6418 14 0>;
+		htc,usb_hph_fsa3030_sel2 = <&tca6418 15 0>;
+
+		htc,aud_tcoil_en = <&tca6418 17 0>;
+
+		//htc,aud_remote_sensor = <&pmi8994_mpps 1 0>;
+		//htc,adapter_35mm_threshold = <330 800>;
+		//htc,adapter_25mm_threshold = <1250 2850>;
+		//htc,headset_adc_channel = <19>;
+		//qcom,headset-vadc = <&pm8950_vadc>;
+
+		wcd-1v8-en = <&tca6418 6 0>;
+
+		htc,aud_cpe_fw_name = "cpe_okg";
+//		htc,aud_cpe_fw_name = "cpe_9335";
+	};
+};
+
+&pm8950_l22 {
+        regulator-min-microvolt = <3300000>;
+        regulator-max-microvolt = <3300000>;
+        qcom,init-voltage = <3300000>;
+        regulator-boot-on;
+        regulator-always-on;
+        status = "okay";
+};
+
+&pm8950_gpios {
+	gpio@c000 { // PM8956_GPIO  01
+		status = "ok";
+		qcom,mode = <1>;
+		qcom,pull = <5>;
+		qcom,vin-sel = <2>;
+		qcom,src-sel = <2>;
+		qcom,master-en = <1>;
+		qcom,out-strength = <2>;
+	};
+};
+

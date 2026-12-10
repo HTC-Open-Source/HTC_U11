@@ -1,0 +1,217 @@
+/ {
+	tcpc-usb-cb {
+		compatible = "tcpc_usb_cb";
+	};
+};
+
+&tca6418 {
+	smartbst_5v_en {
+		smartbst_5v_on: smartbst_5v_on {
+			config {
+				pins = "gpio2";
+				bias-disable;
+				output-high;
+			};
+		};
+
+		smartbst_5v_off: smartbst_5v_off {
+			config {
+				pins = "gpio2";
+				bias-disable;
+				output-low;
+			};
+		};
+	};
+
+	otg_5v_en {
+		otg_5v_on: otg_5v_on {
+			config {
+				pins = "gpio9";
+				bias-disable;
+				output-high;
+			};
+		};
+
+		otg_5v_off: otg_5v_off {
+			config {
+				pins = "gpio9";
+				bias-disable;
+				output-low;
+			};
+		};
+	};
+};
+
+&tlmm_pinmux {
+	audio_accessory_detect {
+		qcom,pins = <&gp 66>;
+		qcom,num-grp-pins = <1>;
+		qcom,pin-func = <0>;
+		label = "audio_accessory_detect";
+		audio_accessory_on: aac_on {
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+
+		audio_accessory_off: aac_off {
+			drive-strength = <2>;
+			bias-disable;
+			output-high;
+		};
+	};
+
+	rt1711h_irq {
+		qcom,pins = <&gp 107>;
+		qcom,num-grp-pins = <1>;
+		qcom,pin-func = <0>;
+		label = "rt1711h_irq";
+		rt1711h_irq_active: active {
+			drive-strength = <2>;
+			bias-pull-up;
+		};
+	};
+
+	rt1711h_vdd3p3 {
+		qcom,pins = <&gp 142>;
+		qcom,num-grp-pins = <1>;
+		qcom,pin-func = <0>;
+		label = "rt1711h_vdd3p3";
+		rt1711h_vdd3p3_active: active {
+			drive-strength = <2>;
+			bias-disable;
+			output-high;
+		};
+	};
+
+};
+
+&soc {
+	tps61099 {
+		compatible = "ti,tps61099";
+		pinctrl-names = "tps61099_active", "tps61099_sleep";
+		pinctrl-0 = <&otg_5v_on>;
+		pinctrl-1 = <&otg_5v_off>;
+
+		tps61099_vbus: ti,tps61099 {
+			regulator-name = "tps61099-vbus";
+		};
+	};
+};
+
+&usb_otg {
+	external-vbus-supply = <&tps61099_vbus>;
+
+	qcom,hsusb-otg-phy-init-seq =
+		<0x44 0x80 0x2F 0x81 0x6C 0x82 0x13 0x83 0xffffffff>;
+	qcom,hsusb-otg-phy-host-init-seq =
+		<0x74 0x80 0x2C 0x81 0x6C 0x82 0x13 0x83 0xffffffff>;
+};
+
+&i2c_1 {
+	rt1711@4e {
+		compatible = "richtek,rt1711";
+		reg = <0x4e>;
+		rt1711,irq_pin = <&msm_gpio 107 0x00>;
+		rt-dual,supported_modes = <0>; /* 0: dfp/ufp, 1: dfp, 2: ufp */
+		rt-tcpc,name = "type_c_port0"; /* tcpc_device's name */
+		rt-tcpc,role_def = <4>; /* 0: SNK Only, 1: SRC Only, 2: DRP, 3: Try.SRC, 4: Try.SNK */
+		rt-tcpc,rp_level = <0>; /* 0: Default, 1: 1.5, 2: 3.0 */
+		rt-tcpc,vconn_supply  = <2>;  /* 0: Never, 1: Always, 2: EMarkOnly, 3: StartOnly */
+		rt-tcpc,notifier_supply_num = <1>; /* the number of notifier supply */
+		vbus_otg-supply = <&smbcharger_charger_otg>;
+		external-vbus-supply = <&tps61099_vbus>;
+
+		pinctrl-names = "default",
+				"audio_accessory_on", "audio_accessory_off",
+				"smartbst_5v_on", "smartbst_5v_off",
+				"otg_5v_on", "otg_5v_off";
+		pinctrl-0 = <&rt1711h_vdd3p3_active &rt1711h_irq_active
+			     &audio_accessory_off &smartbst_5v_off &otg_5v_off>;
+		pinctrl-1 = <&audio_accessory_on>;
+		pinctrl-2 = <&audio_accessory_off>;
+		pinctrl-3 = <&smartbst_5v_on>;
+		pinctrl-4 = <&smartbst_5v_off>;
+		pinctrl-5 = <&otg_5v_on>;
+		pinctrl-6 = <&otg_5v_off>;
+
+		pd-data {
+			/*
+				VSAFE5V = 0, MAX_POWER = 1, CUSTOM = 2,
+				MAX_POWER_LV = 0x21, MAX_POWER_LVIC = 0x31
+				MAX_POWER_HV = 0x41, MAX_POWER_HVIC = 0x51
+			*/
+			pd,charging_policy= <0x21>;
+			pd,source-pdo-size = <1>;
+			pd,source-pdo-data = <0x00019032>; /* 5V, 500 mA */
+			pd,sink-pdo-size = <1>;
+			pd,sink-pdo-data = <0x0001912c>;   /* 0x0002d0c8 : 9V, 2A<0x04019032 0x04019064> */
+
+			/*
+			No DP, host + device
+				pd,id-vdo-size = <3>;
+				pd,id-vdo-data = <0xd00029cf 0x0 0x00010000>;
+			With DP
+				pd,id-vdo-size = <4>;
+				pd,id-vdo-data = <0xec0029cf 0x0 0x00010000 0x11000001>;
+			*/
+
+			pd,id-vdo-size = <3>;
+			pd,id-vdo-data = <0xd0000bb4 0x0 0x00010000>;
+		};
+		dpm_caps {
+			local_dr_power;
+			local_dr_data;
+			// local_ext_power;
+			local_usb_comm;
+			// local_usb_suspend;
+			// local_high_cap;
+			// local_give_back;
+			local_no_suspend;
+			local_vconn_supply;
+
+			// attemp_discover_cable_dfp;
+			attemp_enter_dp_mode;
+			attemp_discover_cable;
+			attemp_discover_id;
+
+			/* 0: disable, 1: prefer_snk, 2: prefer_src */
+			pr_check = <0>;
+			// pr_reject_as_source;
+			// pr_reject_as_sink;
+			// pr_check_gp_source;
+			// pr_check_gp_sink;
+
+			/* 0: disable, 1: prefer_ufp, 2: prefer_dfp */
+			dr_check = <0>;
+			// dr_reject_as_dfp;
+			// dr_reject_as_ufp;
+		};
+		displayport {
+			/* connection type = "both", "ufp_d", "dfp_d" */
+			1st_connection = "dfp_d";
+			2nd_connection = "dfp_d";
+			signal,dp_v13;
+			//signal,dp_gen2;
+			usbr20_not_used;
+			typec,receptacle;
+			ufp_d {
+				//pin_assignment,mode_a;
+				//pin_assignment,mode_b;
+				//pin_assignment,mode_c;
+				//pin_assignment,mode_d;
+				//pin_assignment,mode_e;
+			};
+			dfp_d {
+				/* Only support mode C & D */
+				//pin_assignment,mode_a;
+				//pin_assignment,mode_b;
+				pin_assignment,mode_c;
+				pin_assignment,mode_d;
+				pin_assignment,mode_e;
+				pin_assignment,mode_f;
+			};
+		};
+	};
+};
+
